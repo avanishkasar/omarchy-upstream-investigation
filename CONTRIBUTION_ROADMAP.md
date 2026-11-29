@@ -16,4 +16,6 @@ Compare two builds of the same kernel and package set at a fixed loader timeout.
 
 ## Submission status
 
-These are local drafts. Omarchy's guidance calls for reviewing the exact post with the operator and using the actual model and harness in an agent-authored filing footer. Hyprwm requires human-written developer communications. The observations here have yet to isolate an Aquamarine-specific defect. [Omarchy contribution guide](https://github.com/omacom/omarchy/blob/f14b5f71/default/agents/skills/omarchy-contribute/SKILL.md) · [Hyprwm policy](https://github.com/hyprwm/.github/blob/main/policies/AI_USAGE.md)
+The investigation is published and the approved TPM follow-up is posted. The i915 report is public in the repository, with official filing and duplicate search pending tracker access. The UKI benchmark remains a proposal. [Public repository](https://github.com/avanishkasar/omarchy-upstream-investigation) · [Posted TPM follow-up](https://github.com/omacom/omarchy/discussions/11391#discussioncomment-20000929) · [i915 report](submissions/i915/REPORT.md)
+
+Omarchy's guidance calls for reviewing the exact post with the operator and using the actual model and harness in an agent-authored filing footer. Hyprwm requires human-written developer communications. The observations here have yet to isolate an Aquamarine-specific defect. [Omarchy contribution guide](https://github.com/omacom/omarchy/blob/f14b5f71/default/agents/skills/omarchy-contribute/SKILL.md) · [Hyprwm policy](https://github.com/hyprwm/.github/blob/main/policies/AI_USAGE.md)

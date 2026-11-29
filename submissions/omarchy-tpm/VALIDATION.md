@@ -1,6 +1,6 @@
 # Validating the TPM migration proposal
 
-The 46 offline tests passed on Windows with Python 3.13.6 and 3.14.2, and on Linux with Python 3.13.18 in a container with no network, a read-only root filesystem and read-only source mounts. This verifies record parsing and decision logic. TPM activation, Secure Boot enforcement, recovery boots, snapshot/restore integration and the proposed initrd collector remain untested. The configured GitHub CI matrix has not run remotely.
+The 46 offline tests passed on Windows with Python 3.13.6 and 3.14.2, and on Linux with Python 3.13.18 in a container with no network, a read-only root filesystem and read-only source mounts. This verifies record parsing and decision logic. TPM activation, Secure Boot enforcement, recovery boots, snapshot/restore integration and the proposed initrd collector remain untested. All four GitHub CI jobs passed the 46-test suite on Ubuntu and Windows with Python 3.13 and 3.14. [GitHub Actions run](https://github.com/avanishkasar/omarchy-upstream-investigation/actions/runs/46269594087)
 
 Run the offline validator tests from the repository root with Python 3.13 or 3.14.
 

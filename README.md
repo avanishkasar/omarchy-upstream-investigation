@@ -8,6 +8,12 @@ This repository follows three failures and trade-offs encountered while recoveri
 - **Encrypted boot.** An incompatible initramfs hook combination prevented root activation. A later image reached cryptsetup but encountered policy rejection. Offline reconstruction confirms drift from the historical enrolled PCR 7 state. The changed event and the credential used on intervening fast boots remain unknown. [PCR findings and audit CLI](docs/TPM_PCR_FINDINGS.md) · [Opt-in migration proposal](submissions/omarchy-tpm/PROPOSAL.md)
 - **Boot image size.** The retained normal UKI measured 54,761,472 bytes and the LTS UKI 330,795,520 bytes. The historical timing comparison also changed menu timeout. A controlled benchmark is still needed to estimate the timing benefit. [UKI proposal](submissions/omarchy-uki/PROPOSAL.md) · [Measurement provenance](docs/PROVENANCE.md)
 
+## Publication status
+
+The public repository defaults to `main`. The TPM follow-up was posted in discussion #11391, and the existing comment on issue #15798 was linked. [Public repository](https://github.com/avanishkasar/omarchy-upstream-investigation) · [Posted follow-up](https://github.com/omacom/omarchy/discussions/11391#discussioncomment-20000929) · [Existing issue comment](https://github.com/omacom/omarchy/issues/15798#issuecomment-7251488670)
+
+The i915 report is public here and awaits filing on the official tracker. All four GitHub CI jobs passed. [i915 report](submissions/i915/REPORT.md) · [GitHub Actions run](https://github.com/avanishkasar/omarchy-upstream-investigation/actions/runs/46269594087)
+
 ## Read the investigation
 
 Start with the [case study](docs/CASE_STUDY.md) or follow the [experiment timeline](docs/EXPERIMENT_TIMELINE.md). The [contribution roadmap](CONTRIBUTION_ROADMAP.md) ranks the drafts and identifies the evidence each needs. The [upstream research](docs/UPSTREAM_RESEARCH.md), [source provenance](docs/PROVENANCE.md) and [handoff](docs/RESUME.md) record the November 29 baseline.

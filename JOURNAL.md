@@ -48,3 +48,11 @@
 - The user explicitly instructed publication after receiving the prepared repository and submission links. This supersedes the earlier publication hold for the audited repository and prepared upstream submissions.
 - Publish the personal repository as `avanishkasar/omarchy-upstream-investigation`, post the prepared follow-up in Omarchy discussion #11391, and attempt the prepared i915 report through its official tracker. No Hyprwm developer communication is authorized by this workflow; its human-authorship policy remains applicable.
 - Refresh before submission found discussion #11391 open with no comments and enhancement #15798 open. Keep complete GPU dumps and other private diagnostics local.
+
+## 2026-11-29 — Publication outcomes
+
+- Published the investigation repository with `main` as the default branch and preserved `feat/tpm-validation` and `research/omarchy-contributions`. [Public repository](https://github.com/avanishkasar/omarchy-upstream-investigation)
+- Posted the approved TPM discussion follow-up, verified that GitHub displayed `avanishkasar` as the author, and linked the existing comment on issue #15798. [Posted follow-up](https://github.com/omacom/omarchy/discussions/11391#discussioncomment-20000929) · [Existing issue comment](https://github.com/omacom/omarchy/issues/15798#issuecomment-7251488670)
+- All four GitHub CI jobs passed, with 46 tests per job across Ubuntu and Windows on Python 3.13 and 3.14. [GitHub Actions run](https://github.com/avanishkasar/omarchy-upstream-investigation/actions/runs/46269594087)
+- The i915 report is public in the repository. Upstream filing and duplicate search remain pending. The official tracker returned an Anubis HTML challenge even for an API request with HTTP 200. The native and browser control host was unavailable, Opera did not respond before the deadline, and GitLab authentication was unavailable. [i915 report](submissions/i915/REPORT.md) · [Official tracker](https://gitlab.freedesktop.org/drm/i915/kernel/-/issues)
+- The publication work made no laptop changes.
