@@ -1,0 +1,25 @@
+# Omarchy laptop recovery investigation
+
+Avanish Kasar · November 2026 · Lenovo IdeaPad S540 with Intel Comet Lake-U graphics and an NVIDIA MX250
+
+This repository follows three failures and trade-offs encountered while recovering an encrypted hybrid-graphics laptop. It contains an i915 incident report, two Omarchy proposals, selected register evidence and two read-only Python tools. Publication is pending approval.
+
+- **Graphics.** Standalone DRM and off-screen Wayland workloads both produced Intel render-engine timeouts. The Wayland hang persisted after unloading NVIDIA. One short trial completed at a 300 MHz cap. The initiating fault and the clock during failure remain unknown. [i915 report and selected registers](submissions/i915/REPORT.md)
+- **Encrypted boot.** An incompatible initramfs hook combination prevented root activation. A later image reached cryptsetup but encountered policy rejection. Offline reconstruction confirms drift from the historical enrolled PCR 7 state. The changed event and the credential used on intervening fast boots remain unknown. [PCR findings and audit CLI](docs/TPM_PCR_FINDINGS.md) · [Opt-in migration proposal](submissions/omarchy-tpm/PROPOSAL.md)
+- **Boot image size.** The retained normal UKI measured 54,761,472 bytes and the LTS UKI 330,795,520 bytes. The historical timing comparison also changed menu timeout. A controlled benchmark is still needed to estimate the timing benefit. [UKI proposal](submissions/omarchy-uki/PROPOSAL.md) · [Measurement provenance](docs/PROVENANCE.md)
+
+## Read the investigation
+
+Start with the [case study](docs/CASE_STUDY.md) or follow the [experiment timeline](docs/EXPERIMENT_TIMELINE.md). The [contribution roadmap](CONTRIBUTION_ROADMAP.md) ranks the drafts and identifies the evidence each needs. The [upstream research](docs/UPSTREAM_RESEARCH.md), [source provenance](docs/PROVENANCE.md) and [handoff](docs/RESUME.md) record the November 29 baseline.
+
+## Run the offline checks
+
+From the repository root, with Python 3.13 or 3.14 and the standard library:
+
+```powershell
+python -B -m unittest discover -s tests -v
+python tools/pcr_policy_audit.py --help
+python submissions/omarchy-tpm/validate_tpm.py --help
+```
+
+The PCR audit compares a measured boot log with a simple policy digest. The migration validator checks proposed manifest, trial and rollback records under a different policy. Both operate on local files. Boot integration still requires an initrd activation observer, a systemd port of the modern snapshot and restore hooks, and disposable-VM boot and recovery tests. This package supplies no privileged installer. [Verifier contract and VM acceptance criteria](submissions/omarchy-tpm/PROPOSAL.md)

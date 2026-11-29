@@ -1,0 +1,11 @@
+# What opened the encrypted root?
+
+Replacing just the `encrypt` hook with `sd-encrypt` left the test image unable to open root. Inspection after the emergency boot showed that BusyBox still provided init, the BusyBox unlock script was gone, and the systemd cryptsetup units were absent. A separate one-shot image with systemd init, the legacy snapshot overlay and a TPM-enabled row for root in the embedded crypttab reached cryptsetup. This time cryptsetup rejected the policy twice, and the operator unlocked root with a password.
+
+The journal recorded a PCR 7 OS-separator event before those attempts. The original enrollment-time event log and PCR values are unavailable, so the separator’s role in that first rejection remains a hypothesis. After interactive re-enrollment, a fresh one-shot boot and a normal boot both opened root quickly. A later userspace test succeeded with the TPM token. Neither boot produced a credential-specific record of what opened root in the initrd.
+
+**The latest rejection has a narrower diagnosis.** On that boot, Secure Boot was disabled and the enrolled token used a direct SHA-256 PCR 7 policy. Replaying the captured events reproduced the observed PCR 7. Calculating the TPM policy from the November 27 PCR 7 reproduced the enrolled token’s policy digest. The current value and every recorded prefix of the current replay yielded a different policy. That establishes a mismatch for this enrollment. Identifying the first changed event or firmware variable would require the older event log.
+
+Would maintainers accept a disposable-VM prototype that keeps the password entry bootable and records which token and slot actually opened the previously closed root mapper? The one-shot trial would bind that observation to the selected UKI profile and the mounted live root. It would also let us exercise snapshot and restore ordering before proposing installer changes. The existing checker compares trusted offline records and image bytes. A trusted initrd collector and an authenticated handoff still need implementation. [Proposal and offline validator contract](PROPOSAL.md#offline-validator-contract) · [VM validation](VALIDATION.md)
+
+Filed by Codex (exact model identifier unavailable) via Codex with COCO.

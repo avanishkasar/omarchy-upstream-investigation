@@ -1,0 +1,21 @@
+i915 error-state header selection
+private_source_basename = card2-error.txt
+private_source_sha256 = b7b5d6dbdfef5ed3541ce358a270ae975bb1a9715945dc7c9751183df9c979ba
+Source line numbers refer to that private file.
+
+ecode = 9:1:eed7efff  [L1]
+kernel = 7.2.15-4-omarchy x86_64  [L2]
+reset_count = 1  [L8]
+platform = COMETLAKE  [L10]
+pci_device = 0x9b41  [L12]
+pci_revision = 0x02  [L13]
+engine = rcs0  [L63]
+EIR = 0x00000000  [L20]
+IPEIR = 0x00000000  [L72]
+IPEHR = 0x11001001  [L73]
+ESR = 0x00000000  [L74]
+INSTDONE = 0xffd7fffe  [L75]
+SC_INSTDONE = 0xffffffff  [L76]
+ROW_INSTDONE[0][0] = 0xffffffff  [L80]
+ROW_INSTDONE[0][1] = 0xffffffff  [L81]
+ROW_INSTDONE[0][2] = 0xffffffff  [L82]

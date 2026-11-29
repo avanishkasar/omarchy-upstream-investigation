@@ -1,0 +1,13 @@
+{
+  "collection_date": "2026-11-29",
+  "source_export_sha256": "24e7ad7132b2e345adc7d23cde1a06d3bce8a10e61212b948584e9a3ded7f499",
+  "method": "Offline systemd-pcrlock log replay and simple SHA-256 PCR7 PolicyPCR reconstruction",
+  "result": {
+    "extended_event_count": 7,
+    "replay_matches_observed": true,
+    "observed_policy_matches_expected": false,
+    "historical_policy_matches_expected": true,
+    "any_prefix_policy_matches_expected": false
+  },
+  "limits": "Input authentication and historical changed-event identification are outside this comparison. Raw measurements remain private."
+}

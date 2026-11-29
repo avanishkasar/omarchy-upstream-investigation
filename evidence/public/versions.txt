@@ -1,0 +1,27 @@
+Installed package snapshot, 2026-11-29 (IST)
+private_source_basename = inventory.txt
+private_source_sha256 = 27168fd6700b5c6cd2676dafd2cac0db18d6d97ffc43fa345fc661d9dfc0a32f
+
+aquamarine 0.15.1-1  [L30]
+glmark2 2023.01-2  [L181]
+hyprland 0.56.2-4  [L251]
+intel-ucode 20260925-1  [L272]
+lib32-mesa 1:26.2.5-1  [L340]
+libdrm 2.4.134-1  [L403]
+limine 12.9.4-1  [L628]
+linux-firmware-intel 20260916-1  [L638]
+linux-firmware-nvidia 20260916-1  [L640]
+linux-lts 6.18.57-2  [L646]
+linux-omarchy 7.2.15-4  [L648]
+mesa 1:26.2.5-1  [L674]
+mkinitcpio 42.2-1  [L679]
+nvidia-580xx-dkms 580.178.04-1.1  [L711]
+nvidia-580xx-utils 580.178.04-1.1  [L712]
+omarchy 4.5.0-3  [L717]
+omarchy-settings 4.5.0-3  [L722]
+systemd 262.1-1  [L872]
+vulkan-intel 1:26.2.5-1  [L929]
+
+private_source_basename = current-inventory.txt
+private_source_sha256 = 6826b9e8602faa153714858b64b73980dd19d8ac9cf3175ae5683d262aa432f6
+running_kernel = 7.2.15-4-omarchy  [L2]

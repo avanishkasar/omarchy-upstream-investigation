@@ -1,0 +1,32 @@
+# Measure an opt-in hybrid-GPU UKI profile before changing image policy
+
+On one Lenovo 81NG with Intel eDP scanout and an MX250 used for application offload, the operator reported shrinking the normal Omarchy unified kernel image (UKI) from roughly 330 MB to 55 MB. The adjacent boots' loader times were 15.314 s and 3.681 s. The Limine menu timeout also changed from 5 s to 2 s. This observation justifies measuring how much early graphics payload this topology needs. It supplies no isolated estimate of the image's timing benefit.
+
+## What changed on this machine
+
+The collected Omarchy settings already remove the generic mkinitcpio `kms` hook in a narrower case: early-loaded `nvidia_drm` with NVIDIA owning every display controller. The installed logic preserves the hook on hybrids or an unreadable PCI tree. Here the normal-image local override removed `nvidia`, `nvidia_modeset`, `nvidia_uvm` and `nvidia_drm` from early `MODULES`, added `i915` explicitly and removed `kms`. A non-LTS guard left the independent LTS/passphrase recovery profile in place. The journal attributes much of the old image to an approximately 86 MB NVIDIA module, 101 MB of 580 firmware and 75 MB of nouveau GSP firmware. The component estimates use the operator's units and are not an additive compressed-size accounting.
+
+The adjacent November 28 boot excerpts, in seconds, give:
+
+- Boot −7: firmware 4.117, loader 15.314, kernel 1.699, initrd 2.359, userspace 2.919, total **26.410**.
+- Boot −6: firmware 4.118, loader 3.681, kernel 1.118, initrd 2.345, userspace 2.988, total **14.253**.
+
+Total elapsed time fell by 12.157 s and loader time by 11.633 s. Each configuration has one observation in this comparison. Image content, menu dwell and boot order co-varied. Subtracting the nominal three-second timeout change would still leave an uncontrolled comparison. The journal also records cleanup and desktop changes that evening. The contemporaneous note records verifying cryptsetup, TPM crypttab and Intel firmware in the smaller UKI. A matched pair of built images with measured byte counts and archive inventories is missing.
+
+Sources: recovery journal lines 76–83, imported `evidence/boot-windows.txt` lines 15–16 and `evidence/journal-boot--7.txt` and `evidence/journal-boot--6.txt` line 12 in each. Collected `live/boot-security.txt` lines 113, 327–369 and 445–462 show the timeout, packaged guard and local override. Package context includes linux-omarchy 7.2.15-4, mkinitcpio 42.2-1, Limine 12.9.4-1 and omarchy-settings 4.5.0-3. [Version evidence](../../evidence/public/versions.txt)
+
+## Eligibility and recovery
+
+The observed PCI pair is Intel `8086:9b41` and NVIDIA `10de:1d13`. Intel owned the connected eDP and a disconnected HDMI connector at collection. NVIDIA reported that it could find no CRTC or sizes. This records one boot and one connection state. A disconnected external port, dock, USB-C/DP alternate-mode port or firmware mux may expose another route before unlock. PCI class, `boot_vga`, the absence of a currently connected sink and successful application offload are each insufficient to classify a machine as safe. Sources: `live/inventory.txt` 3334–3336 and 3396–3398, `live/desktop.txt` 51–53, `live/kernel-current.txt` 1161, recovery journal 59–60.
+
+For a trial, require positive, model- and mux-mode-specific evidence for **every supported pre-unlock display route**, including disconnected external ports. Check firmware routing and DRM connector ownership, then exercise internal-only, external-only with lid closed, docked and boot-time hotplug configurations on the fixture. Include a dGPU-wired output as a negative control. Unknown routing, a switchable mux, dGPU-owned outputs, missing topology data or conflicting observations must keep the stock graphics stack. The evidence for this laptop alone cannot certify every external route.
+
+Keep the distribution default and its `kms` hook for unclassified hybrids. Evaluate any narrower module list only in a separate, opt-in candidate entry for a verified topology. Preserve the known-good normal UKI, original LTS image, readable boot menu, independent passphrase recovery and existing signing/measurement policy. Check free ESP space before writing a second image. If any route loses the early prompt or recovery entry, stop the trial and boot the preserved entry. The later TPM rejection on this machine makes an independently tested password path especially important. Source: imported `evidence/journal-boot-0.txt` 8–10.
+
+## Controlled benchmark for a test fixture
+
+1. Build stock and candidate UKIs from one pinned package set, kernel, firmware, microcode and compression configuration. Use the same hardware, firmware settings, ESP, bootloader, encryption configuration, root volume, kernel parameters and userspace target. Give each image its own selectable entry. Keep the installed default unchanged during measurement.
+2. Record exact UKI and PE section byte counts. Inventory the extracted initrds by driver and firmware family, recording compressed image size separately from unpacked member sizes. Check i915 and its required firmware, early keyboard, storage, filesystems, cryptsetup and token support. Verify the final images after all drop-ins have run and boot the stock recovery entry before testing the candidate.
+3. **First compare images at one fixed menu timeout.** If menu effects are also of interest, cross stock/candidate with 2 s/5 s in a balanced four-cell design. Predeclare, for example, ten cold boots per cell, alternate or randomize within blocks, and keep warm reboots in a separate series. Hold power source, connected displays, firmware fast-boot settings and unlock method fixed. Leave the menu untouched during timed runs. Record the selected entry and actual menu behavior.
+4. For each boot record firmware, loader, kernel, initrd, userspace and total time, prompt visibility, unlock completion, graphical login and GPU offload availability. Record password fallback, manual keypresses, failures and retries separately with their elapsed times. Publish per-run values, median and spread within each cell, image differences at each fixed timeout, and the timeout effect for each image. Test all eligible display routes even if the timing series uses a single fixed topology.
+5. Advance a topology-specific proposal only if it preserves early unlock display, input, recovery and post-root offload across the supported routes, and produces repeatable byte or timing improvements. Results from this design are pending.
