@@ -42,3 +42,9 @@
 - Public staging audit checked known private identifiers, credential patterns, private paths and tracked Markdown links, with no findings. Public evidence manifest hashes Git-normalized exported bytes. This supplements individual inspection rather than proving arbitrary logs safe.
 - Final local branch plan: documentation baseline on `research/omarchy-contributions`; tested offline components on `feat/tpm-validation`. The upstream checkout remains unmodified on `research/tpm-proposal`; proposal-first work is intentional because the current snapshot/restore integration is not implemented or boot-tested.
 - Publication remains unauthorized. Do not push, create a hosted repository, post the discussion follow-up or file the i915 report without reviewing the exact artifacts and obtaining approval. Full GPU captures must remain private.
+
+## 2026-11-29 — Publication authorized
+
+- The user explicitly instructed publication after receiving the prepared repository and submission links. This supersedes the earlier publication hold for the audited repository and prepared upstream submissions.
+- Publish the personal repository as `avanishkasar/omarchy-upstream-investigation`, post the prepared follow-up in Omarchy discussion #11391, and attempt the prepared i915 report through its official tracker. No Hyprwm developer communication is authorized by this workflow; its human-authorship policy remains applicable.
+- Refresh before submission found discussion #11391 open with no comments and enhancement #15798 open. Keep complete GPU dumps and other private diagnostics local.

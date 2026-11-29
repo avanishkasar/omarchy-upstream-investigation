@@ -2,7 +2,7 @@
 
 Avanish Kasar · November 2026 · Lenovo IdeaPad S540 with Intel Comet Lake-U graphics and an NVIDIA MX250
 
-This repository follows three failures and trade-offs encountered while recovering an encrypted hybrid-graphics laptop. It contains an i915 incident report, two Omarchy proposals, selected register evidence and two read-only Python tools. Publication is pending approval.
+This repository follows three failures and trade-offs encountered while recovering an encrypted hybrid-graphics laptop. It contains an i915 incident report, two Omarchy proposals, selected register evidence and two read-only Python tools. Only the audited public selection is included; complete diagnostic captures remain private.
 
 - **Graphics.** Standalone DRM and off-screen Wayland workloads both produced Intel render-engine timeouts. The Wayland hang persisted after unloading NVIDIA. One short trial completed at a 300 MHz cap. The initiating fault and the clock during failure remain unknown. [i915 report and selected registers](submissions/i915/REPORT.md)
 - **Encrypted boot.** An incompatible initramfs hook combination prevented root activation. A later image reached cryptsetup but encountered policy rejection. Offline reconstruction confirms drift from the historical enrolled PCR 7 state. The changed event and the credential used on intervening fast boots remain unknown. [PCR findings and audit CLI](docs/TPM_PCR_FINDINGS.md) · [Opt-in migration proposal](submissions/omarchy-tpm/PROPOSAL.md)
